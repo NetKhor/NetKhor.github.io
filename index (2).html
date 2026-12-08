@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="NetKhor — نت‌خور بزودی">
+<title>NetKhor — نت‌خور | بزودی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#07111f;--surface:#0d1b2c;--line:#1e3851;--text:#edf7ff;--muted:#91a9bd;--cyan:#54e2d0;--blue:#5c9dff;--lime:#c8f36b;--shadow:0 24px 70px #0005}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 82% -10%,#164b5866,transparent 34%),radial-gradient(ellipse at 5% 34%,#183b6550,transparent 28%),var(--bg);color:var(--text);font-family:Vazirmatn,"DM Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.shell{width:min(1120px,calc(100% - 40px));margin:auto}
+header{height:82px;display:flex;align-items:center;border-bottom:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:12px;font-family:"DM Sans",sans-serif;font-weight:800;font-size:21px;letter-spacing:-.7px;direction:ltr}
+.brand-name span{color:var(--cyan)}
+.mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#65f1dc,#5d9dff);display:grid;place-items:center;box-shadow:0 8px 26px #54e2d033}
+.mark svg{width:27px;height:27px}
+main{flex:1;display:grid;place-items:center;text-align:center;padding:40px 0 60px}
+.visual{position:relative;display:grid;place-items:center;margin-bottom:34px}
+.orb{width:min(280px,70vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#58e2d033,#5c9dff12 50%,transparent 70%);border:1px solid #54e2d01e;display:grid;place-items:center;position:relative}
+.orb:before,.orb:after{content:"";position:absolute;inset:23px;border:1px solid #54e2d027;border-radius:50%}
+.orb:after{inset:48px;border-color:#5c9dff35}
+.core{width:120px;height:120px;border-radius:36px;background:linear-gradient(145deg,#5debd6,#579bff);display:grid;place-items:center;box-shadow:0 20px 70px #54e2d044;transform:rotate(-8deg)}
+.core svg{width:70px;height:70px;transform:rotate(8deg)}
+.kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid #28615e;background:#0b282b;color:var(--cyan);padding:7px 12px;border-radius:99px;font-size:11px;font-weight:700}
+.pulse{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 0 5px #c8f36b18}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.18;letter-spacing:-1.8px;margin:21px 0 15px;font-weight:800}
+.accent{color:var(--cyan)}
+.lead{color:var(--muted);font-size:14px;line-height:2.1;max-width:460px;margin:0 auto}
+footer{border-top:1px solid #ffffff12;padding:20px 0;text-align:center;font-size:11px;color:#718ca3;font-family:"DM Sans",sans-serif}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand" aria-label="NetKhor">
+      <span class="mark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M11 30.5 19.5 13h8L19 35h-8l8.5-17.5M28 13h9L28.5 35h-9L28 13Z" fill="#06201f"/><path d="M9 38h30" stroke="#06201f" stroke-width="3" stroke-linecap="round"/></svg></span>
+      <span class="brand-name">Net<span>Khor</span></span>
+    </div>
+  </header>
+</div>
+
+<main class="shell">
+  <div>
+    <div class="visual">
+      <div class="orb">
+        <div class="core">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M11 30.5 19.5 13h8L19 35h-8l8.5-17.5M28 13h9L28.5 35h-9L28 13Z" fill="#06201f"/><path d="M9 38h30" stroke="#06201f" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="kicker"><span class="pulse"></span><span>در حال آماده‌سازی</span></div>
+    <h1><span class="accent">بزودی</span></h1>
+    <p class="lead">نت‌خور به‌زودی برمی‌گردد.</p>
+  </div>
+</main>
+
+<footer>© NetKhor</footer>
+</body>
+</html>
