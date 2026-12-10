@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="NetKhor — ابزار ساده و شفاف برای دانلود داده و مشاهده حجم مصرف‌شده اینترنت.">
+<title>NetKhor — نت‌خور</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#07111f;--surface:#0d1b2c;--surface2:#11243a;--line:#1e3851;--text:#edf7ff;--muted:#91a9bd;--cyan:#54e2d0;--blue:#5c9dff;--lime:#c8f36b;--danger:#ff7f8e;--shadow:0 24px 70px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 82% -10%,#164b5866,transparent 34%),radial-gradient(ellipse at 5% 34%,#183b6550,transparent 28%),var(--bg);color:var(--text);font-family:Vazirmatn,"DM Sans",sans-serif;min-height:100vh}html[lang="en"] body{font-family:"DM Sans",Vazirmatn,sans-serif}button,input,select{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}.shell{width:min(1120px,calc(100% - 40px));margin:auto}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:12px;font-family:"DM Sans",sans-serif;font-weight:800;font-size:21px;letter-spacing:-.7px}.brand-name span{color:var(--cyan)}
+.mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#65f1dc,#5d9dff);display:grid;place-items:center;box-shadow:0 8px 26px #54e2d033}.mark svg{width:27px;height:27px}
+.nav{display:flex;align-items:center;gap:25px;color:var(--muted);font-size:13px}.nav a:hover{color:var(--text)}
+.header-actions{display:flex;align-items:center;gap:9px}.lang{border:1px solid var(--line);background:#102238;color:var(--text);padding:9px 14px;border-radius:12px;font-size:12px;font-weight:700;cursor:pointer}
+.hero{padding:74px 0 42px;display:grid;grid-template-columns:1.08fr .92fr;gap:55px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid #28615e;background:#0b282b;color:var(--cyan);padding:7px 12px;border-radius:99px;font-size:11px;font-weight:700}
+.pulse{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 0 5px #c8f36b18}
+h1{font-size:clamp(36px,5vw,60px);line-height:1.18;letter-spacing:-1.8px;margin:21px 0 15px;font-weight:800}.accent{color:var(--cyan)}.lead{color:var(--muted);font-size:14px;line-height:2.1;max-width:560px;margin:0}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.primary,.secondary{padding:13px 18px;border-radius:13px;font-size:13px;font-weight:800;cursor:pointer}.primary{background:var(--cyan);color:#06201f;border:0;box-shadow:0 10px 28px #54e2d022}.secondary{background:#102238;border:1px solid var(--line);color:var(--text)}
+.hero-note{font-size:11px;color:#718ca3;margin-top:16px}
+.visual{position:relative;min-height:340px;display:grid;place-items:center}.orb{width:min(330px,75vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#58e2d033,#5c9dff12 50%,transparent 70%);border:1px solid #54e2d01e;display:grid;place-items:center;position:relative}.orb:before,.orb:after{content:"";position:absolute;inset:23px;border:1px solid #54e2d027;border-radius:50%}.orb:after{inset:48px;border-color:#5c9dff35}.core{width:132px;height:132px;border-radius:38px;background:linear-gradient(145deg,#5debd6,#579bff);display:grid;place-items:center;box-shadow:0 20px 70px #54e2d044;transform:rotate(-8deg)}.core svg{width:78px;height:78px;transform:rotate(8deg)}.float{position:absolute;background:#102338;border:1px solid #29455c;border-radius:14px;padding:12px 15px;box-shadow:var(--shadow);font-size:11px;color:var(--muted)}.float strong{display:block;color:var(--text);font-family:"DM Sans",sans-serif;font-size:17px;margin-top:3px}.f1{top:26px;inset-inline-start:0}.f2{bottom:35px;inset-inline-end:0}
+.section-label{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:.7px}.section-title{font-size:25px;margin:8px 0 8px}.section-desc{font-size:12px;color:var(--muted);line-height:2;margin:0}
+.tool-section{padding:30px 0 65px;scroll-margin-top:20px}.tool-card{margin-top:22px;border:1px solid #285064;border-radius:25px;background:linear-gradient(145deg,#102b38,#0d1b2c 60%);padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}.tool-card:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:#54e2d00b;inset-inline-end:-90px;top:-130px;pointer-events:none}
+.tool-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;position:relative}.tool-title{display:flex;gap:13px;align-items:center}.tool-icon{width:45px;height:45px;border-radius:14px;background:#153b43;color:var(--cyan);display:grid;place-items:center}.tool-icon svg{width:24px}.tool-title h2{margin:0;font-size:19px}.tool-title p{margin:4px 0 0;font-size:11px;color:var(--muted)}
+.status{border:1px solid #285e53;background:#0c2927;color:var(--lime);padding:7px 12px;border-radius:99px;font-size:11px;white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0 18px;position:relative}.metric{background:#071522a8;border:1px solid #20394c;border-radius:15px;padding:15px}.metric small{display:block;color:var(--muted);font-size:10px;margin-bottom:8px}.metric strong{font-family:"DM Sans",Vazirmatn,sans-serif;font-size:clamp(18px,3vw,25px);font-weight:800;color:var(--cyan);direction:ltr;unicode-bidi:isolate;display:block}
+.progress{height:7px;border-radius:99px;background:#20384a;overflow:hidden}.progress>span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .15s}
+.controls{display:flex;align-items:end;gap:11px;flex-wrap:wrap;margin-top:20px;position:relative}.field{display:grid;gap:7px;color:var(--muted);font-size:11px}.field select{min-width:190px;background:#081827;border:1px solid #29475b;border-radius:11px;color:var(--text);padding:12px 13px;outline:none}
+.start,.stop{border:0;border-radius:11px;padding:12px 18px;font-size:12px;font-weight:800;cursor:pointer}.start{background:var(--cyan);color:#06201f}.stop{background:#472635;color:#ffe8eb}.start:disabled{opacity:.55;cursor:wait}.stop:disabled{opacity:.4;cursor:not-allowed}
+.notice{font-size:10px;color:#c3a97b;line-height:2;margin:15px 0 0;position:relative}
+.features{padding:18px 0 75px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.feature{border:1px solid var(--line);background:linear-gradient(145deg,#0e2032,#0a1726);border-radius:17px;padding:19px}.feature-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#15313c;color:var(--cyan);font-size:18px}.feature h3{font-size:14px;margin:14px 0 7px}.feature p{font-size:11px;color:var(--muted);line-height:2;margin:0}
+.faq{padding:0 0 75px}.faq-list{margin-top:20px;display:grid;gap:9px}.faq details{border:1px solid var(--line);background:#0b1a2a;border-radius:13px;padding:14px 17px}.faq summary{font-size:12px;font-weight:700;cursor:pointer}.faq details p{font-size:11px;color:var(--muted);line-height:2;margin:12px 0 0}
+footer{border-top:1px solid #ffffff12;padding:25px 0 32px;color:#7892a7;font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer-brand{font-family:"DM Sans",sans-serif;color:var(--text);font-weight:800}.footer-brand span{color:var(--cyan)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:10px;padding-top:55px}.visual{min-height:280px}.orb{width:260px}.nav{gap:13px}.feature-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.shell{width:min(100% - 28px,1120px)}header{height:70px}.nav{display:none}.hero{padding-top:43px}h1{font-size:39px}.tool-card{padding:17px}.metrics{grid-template-columns:1fr}.metric{padding:12px}.metric strong{font-size:22px}.tool-head{align-items:flex-start}.tool-title h2{font-size:16px}.field{width:100%}.field select{width:100%}.start,.stop{flex:1}.feature-grid{grid-template-columns:1fr}.visual{min-height:250px}.float{font-size:9px}.f1{top:5px}.f2{bottom:5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.nettools{padding:10px 0 70px;scroll-margin-top:20px}.nettools-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}.nettool-card{border:1px solid #285064;border-radius:22px;background:linear-gradient(145deg,#102b38,#0d1b2c 65%);padding:22px;box-shadow:var(--shadow)}.nettool-card h3{margin:0 0 7px;font-size:17px}.nettool-card p{color:var(--muted);font-size:11px;line-height:2}.ip-result{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.ip-cell{background:#071522a8;border:1px solid #20394c;border-radius:12px;padding:12px;min-width:0}.ip-cell small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.ip-cell strong{display:block;font:700 12px 'DM Sans',Vazirmatn,sans-serif;overflow-wrap:anywhere;direction:ltr;text-align:left}.net-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.net-actions a,.net-actions button{border:0;border-radius:11px;padding:11px 15px;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none}.ookla-btn{background:var(--cyan);color:#06201f}.ip-btn{background:#173449;color:var(--text);border:1px solid #31516a!important}.privacy-note{font-size:10px!important;color:#c3a97b!important;margin-top:12px}.tool-loading{color:var(--cyan);font-size:11px;margin-top:10px;min-height:20px}
+@media(max-width:700px){.nettools-grid{grid-template-columns:1fr}.ip-result{grid-template-columns:1fr 1fr}}
+
+
+.session-stats{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;margin-top:16px;position:relative}.session-box{background:#071522a8;border:1px solid #20394c;border-radius:15px;padding:16px;min-width:0}.session-box small{display:block;color:var(--muted);font-size:10px;margin-bottom:8px}.session-value{font:800 clamp(21px,3vw,30px) 'DM Sans',Vazirmatn,sans-serif;color:var(--cyan);direction:ltr;unicode-bidi:isolate}.session-meta{font-size:11px;color:var(--muted);line-height:2;margin-top:8px;overflow-wrap:anywhere}.calendar-lines{display:grid;gap:3px;margin-top:8px}.calendar-lines span{font-size:10px;color:var(--muted);direction:ltr;text-align:left;unicode-bidi:isolate}.session-times{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.session-times strong{display:block;font-size:10px;color:var(--text);margin-bottom:4px}.session-times span{display:block;font-size:10px;color:var(--muted);line-height:1.9;direction:ltr;text-align:left;unicode-bidi:isolate}.session-box .session-value.speed-live{font-size:clamp(25px,4vw,36px)}
+@media(max-width:560px){.session-stats{grid-template-columns:1fr}.session-times{grid-template-columns:1fr}}
+
+
+.speedtest-feature{text-align:center}.speedtest-main-btn{display:inline-flex;justify-content:center;align-items:center;min-width:190px;min-height:48px;font-size:15px;border-radius:14px}.charts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.chart-panel{min-width:0;background:rgba(255,255,255,.035);border:1px solid var(--line,rgba(255,255,255,.1));border-radius:18px;padding:14px}
+.chart-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;font-size:.92rem}
+.chart-heading span{font-size:.78rem;color:var(--muted,#94a3b8);direction:ltr}
+.chart-panel canvas{display:block;width:100%;height:190px}
+@media(max-width:720px){.charts-grid{grid-template-columns:1fr}.chart-panel canvas{height:170px}}
+
+/* Speedtest branded motion layer */
+.speedtest-card{isolation:isolate;overflow:hidden;position:relative;background:radial-gradient(ellipse at 82% 18%,#146c8b55,transparent 42%),linear-gradient(135deg,#102b38,#0b1929 72%);border-color:#34728a;}
+.speedtest-card:after{content:"";position:absolute;inset:-55% -25%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 72%,#48dfff0a 82%,transparent 90%);animation:speedtestAura 32s linear infinite;pointer-events:none}
+.speedtest-brand{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 0 22px;direction:ltr;animation:logoDrop 1.5s ease-out both;transform-origin:center top}
+.speedtest-logo{width:76px;height:76px;color:#00a6ff;filter:drop-shadow(0 0 13px #00a6ff66);animation:logoFloat 7s ease-in-out 1.5s infinite}
+.speedtest-logo svg{width:100%;height:100%;overflow:visible}.speedtest-needle{transform-origin:50px 52px;animation:needleSweep 6s ease-in-out 1s infinite alternate}
+.speedtest-wordmark{display:flex;flex-direction:column;align-items:flex-start;line-height:1}.speedtest-wordmark strong{font:800 clamp(27px,4vw,36px)/1 "DM Sans",sans-serif;letter-spacing:-1.7px;color:#f4faff}.speedtest-wordmark span{font:600 11px/1.5 "DM Sans",sans-serif;letter-spacing:1.6px;color:#8ab9d4;margin-top:7px}
+.speedtest-copy{animation:enterFromLeft 1.2s .2s ease-out both}.speedtest-action{justify-content:center;animation:enterFromRight 1.2s .35s ease-out both}.speedtest-main-btn{gap:15px;position:relative;overflow:hidden;min-width:220px;min-height:54px;border-radius:15px!important;background:linear-gradient(105deg,#00a6ff,#54e2d0 52%,#00a6ff);background-size:220% 100%;color:#031725!important;box-shadow:0 10px 32px #00a6ff30,0 0 0 1px #ffffff20 inset;transition:transform .25s,box-shadow .25s,background-position .6s;animation:buttonShimmer 9s ease-in-out infinite}
+ .speedtest-main-btn:hover,.speedtest-main-btn:focus-visible{transform:translateY(-2px) scale(1.01);background-position:100% 0;box-shadow:0 15px 40px #00a6ff55,0 0 24px #54e2d044;outline:none}.speedtest-main-btn:active{transform:scale(.99)}.speedtest-main-btn i{font-style:normal;font-size:19px;transition:transform .25s}.speedtest-main-btn:hover i{transform:translate(3px,-3px)}
+.speedtest-live-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#56edcf;box-shadow:0 0 0 0 #56edcf80;animation:livePulse 3.5s infinite}
+.speedtest-scanline{height:1px;position:absolute;bottom:0;left:-30%;width:35%;background:linear-gradient(90deg,transparent,#52e5ff,transparent);filter:drop-shadow(0 0 5px #52e5ff);animation:scanAcross 9s ease-in-out infinite;pointer-events:none}
+/* Stable scroll animations: no opacity/blur hiding, so sections never disappear. */
+.reveal{opacity:1!important;filter:none!important;transform:none;will-change:transform}
+.reveal.play-left{animation:replayFromLeft 1.15s ease-out both}
+.reveal.play-right{animation:replayFromRight 1.15s ease-out both}
+.reveal.play-up{animation:replayFromBottom 1.15s ease-out both}
+.reveal.play-down{animation:replayFromTop 1.15s ease-out both}
+@keyframes replayFromLeft{0%{transform:translate3d(-14px,0,0)}100%{transform:translate3d(0,0,0)}}
+@keyframes replayFromRight{0%{transform:translate3d(14px,0,0)}100%{transform:translate3d(0,0,0)}}
+@keyframes replayFromBottom{0%{transform:translate3d(0,14px,0)}100%{transform:translate3d(0,0,0)}}
+@keyframes replayFromTop{0%{transform:translate3d(0,-14px,0)}100%{transform:translate3d(0,0,0)}}
+@keyframes logoDrop{0%{opacity:0;transform:translateY(-22px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@keyframes needleSweep{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes enterFromLeft{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}@keyframes enterFromRight{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+@keyframes buttonShimmer{0%,100%{background-position:0 0}50%{background-position:100% 0}}@keyframes livePulse{0%{box-shadow:0 0 0 0 #56edcf80}70%{box-shadow:0 0 0 5px #56edcf00}100%{box-shadow:0 0 0 0 #56edcf00}}
+@keyframes scanAcross{0%{left:-35%}65%,100%{left:110%}}@keyframes speedtestAura{to{transform:rotate(360deg)}}
+@media(max-width:560px){.speedtest-brand{padding-bottom:18px}.speedtest-logo{width:62px;height:62px}.speedtest-wordmark strong{font-size:29px}.speedtest-main-btn{width:100%}.speedtest-copy{gap:8px}}
+@media(prefers-reduced-motion:reduce){.speedtest-card:after,.speedtest-brand,.speedtest-logo,.speedtest-needle,.speedtest-copy,.speedtest-action,.speedtest-main-btn,.speedtest-live-dot,.speedtest-scanline{animation:none!important}.reveal,.reveal.play-left,.reveal.play-right,.reveal.play-up,.reveal.play-down{opacity:1;transform:none;animation:none!important;filter:none}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <a class="brand" href="#" aria-label="NetKhor home">
+    <span class="mark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M11 30.5 19.5 13h8L19 35h-8l8.5-17.5M28 13h9L28.5 35h-9L28 13Z" fill="#06201f"/><path d="M9 38h30" stroke="#06201f" stroke-width="3" stroke-linecap="round"/></svg></span>
+    <span class="brand-name">Net<span>Khor</span></span>
+  </a>
+  <nav class="nav"><a href="#tool" data-i18n="navTool">ابزار مصرف اینترنت</a><a href="#nettools" data-i18n="navNetTools">ابزارهای شبکه</a><a href="#features" data-i18n="navFeatures">امکانات</a><a href="#faq" data-i18n="navFaq">راهنما</a></nav>
+  <div class="header-actions"><button class="lang" id="langBtn" type="button">🇬🇧 English</button></div>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <div class="kicker"><span class="pulse"></span><span data-i18n="kicker">ابزار سادهٔ مصرف داده</span></div>
+    <h1 data-i18n-html="heroTitle">اینترنتت را<br><span class="accent">هوشمندانه</span> مدیریت کن.</h1>
+    <p class="lead" data-i18n="heroText">نت‌خور یک ابزار سبک و ساده برای دریافت داده از اینترنت و مشاهدهٔ حجم مصرف‌شده در همان لحظه است؛ بدون نصب نرم‌افزار.</p>
+    <div class="hero-actions"><a class="primary" href="#tool" data-i18n="heroCta">شروع ابزار ←</a><a class="secondary" href="#features" data-i18n="heroMore">بیشتر بدان</a></div>
+    <p class="hero-note" data-i18n="heroNote">کنترل دانلود دست خودت است؛ هر زمان خواستی می‌توانی متوقفش کنی.</p>
+  </div>
+  <div class="visual" aria-hidden="true">
+    <div class="orb"><div class="core"><svg viewBox="0 0 100 100" fill="none"><path d="M50 8 80 20v24c0 21-12 37-30 48C32 81 20 65 20 44V20L50 8Z" stroke="#06201f" stroke-width="6" stroke-linejoin="round"/><path d="M35 51h30M50 36v30" stroke="#06201f" stroke-width="6" stroke-linecap="round"/></svg></div></div>
+    <div class="float f1"><span data-i18n="floatOne">کنترل مصرف</span><strong>LIVE</strong></div>
+    <div class="float f2"><span data-i18n="floatTwo">سبک و تحت وب</span><strong>NetKhor</strong></div>
+  </div>
+</section>
+
+<section class="tool-section" id="tool">
+  <div class="section-label" data-i18n="toolLabel">ابزار اصلی</div>
+  <h2 class="section-title" data-i18n="toolHeading">مصرف دادهٔ اینترنت</h2>
+  <p class="section-desc" data-i18n="toolIntro">مقدار دانلود را انتخاب کن، شروع را بزن و حجم دریافتی را زنده دنبال کن.</p>
+  <div class="tool-card">
+    <div class="tool-head">
+      <div class="tool-title">
+        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v3h16v-3"/></svg></span>
+        <div><h2 data-i18n="cardTitle">دانلود داده</h2><p data-i18n="cardSubtitle">نمایش حجم واقعی دریافت‌شده در این نشست</p></div>
+      </div>
+      <span class="status" id="status" data-i18n="ready">آماده</span>
+    </div>
+    <div class="metrics">
+      <div class="metric"><small data-i18n="metricUsed">حجم دریافت‌شده</small><strong id="used" dir="ltr">0 MB</strong></div>
+      <div class="metric"><small data-i18n="metricSpeed">سرعت تقریبی</small><strong id="speed" dir="ltr">0 Mbps</strong></div>
+      <div class="metric"><small data-i18n="metricTarget">هدف دانلود</small><strong id="targetText" dir="ltr">50 MB</strong></div>
+    </div>
+    <div class="session-stats" aria-live="polite">
+      <div class="session-box">
+        <small data-i18n="liveSpeedLabel">سرعت لحظه‌ای دریافت</small>
+        <div class="session-value speed-live" id="liveSpeed">0.00 Mbps</div>
+        <div class="session-meta" data-i18n="liveSpeedHint">سرعت در طول دانلود بالا و پایین می‌شود.</div>
+      </div>
+      <div class="session-box">
+        <small data-i18n="sessionSummaryLabel">گزارش این نوبت</small>
+        <div class="session-value" id="sessionBytes">0 MB</div>
+        <div class="session-meta"><span data-i18n="elapsedLabel">مدت زمان سپری‌شده:</span> <b id="elapsedTime" dir="ltr">00:00:00</b></div>
+        <div class="session-times">
+          <div><strong data-i18n="sessionStartLabel">زمان شروع</strong><span id="sessionStartTime">—</span><div class="calendar-lines" id="sessionStartDates"></div></div>
+          <div><strong data-i18n="sessionStopLabel">زمان توقف</strong><span id="sessionStopTime">—</span><div class="calendar-lines" id="sessionStopDates"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-panel">
+        <div class="chart-heading"><strong data-i18n="speedChartTitle">نمودار سرعت اینترنت</strong><span data-i18n="speedChartUnit">Mbps</span></div>
+        <canvas id="speedChart" role="img" aria-label="نمودار خطی سرعت دانلود"></canvas>
+      </div>
+      <div class="chart-panel">
+        <div class="chart-heading"><strong data-i18n="dataChartTitle">نمودار حجم مصرف‌شده</strong><span data-i18n="dataChartUnit">MB</span></div>
+        <canvas id="dataChart" role="img" aria-label="نمودار خطی حجم داده دریافتی"></canvas>
+      </div>
+    </div>
+    <div class="progress" aria-label="Download progress"><span id="bar"></span></div>
+    <div class="controls">
+      <label class="field"><span data-i18n="selectLabel">مقدار دانلود</span><select id="target"><option value="10">10 MB</option><option value="50" selected>50 MB</option><option value="100">100 MB</option><option value="250">250 MB</option><option value="500">500 MB</option><option value="infinite">∞ Unlimited</option></select></label>
+      <button class="start" id="start" type="button" data-i18n="start">▶ شروع دانلود</button>
+      <button class="stop" id="stop" type="button" disabled data-i18n="stop">■ توقف</button>
+    </div>
+    <p class="notice" id="notice" data-i18n="notice">توجه: این ابزار واقعاً داده از اینترنت دریافت می‌کند و ممکن است از بستهٔ اینترنتت کم کند. حالت نامحدود تا زمانی ادامه دارد که خودت متوقفش کنی. میزان محاسبه‌شده ممکن است با آمار اپراتور کمی تفاوت داشته باشد.</p>
+  </div>
+</section>
+
+
+<section class="nettools" id="nettools">
+  <div class="section-label" data-i18n="netToolsLabel">NETKHOR TOOLS</div>
+  <h2 class="section-title" data-i18n="netToolsTitle">ابزارهای شبکه</h2>
+  <p class="section-desc" data-i18n="netToolsIntro">اطلاعات اتصال و تست کامل سرعت اینترنت.</p>
+  <div class="nettools-grid">
+    <article class="nettool-card">
+      <div class="tool-head"><div><h3 data-i18n="ipTitle">IP و اطلاعات اتصال</h3><p data-i18n="ipIntro">برای مشاهده اطلاعات عمومی اتصال، دکمه زیر را بزن.</p></div><span class="status" data-i18n="ipPrivate">با درخواست شما</span></div>
+      <div class="ip-result">
+        <div class="ip-cell"><small data-i18n="ipAddress">IP عمومی</small><strong id="publicIp">—</strong></div>
+        <div class="ip-cell"><small data-i18n="ipLocalAddress">IP داخلی</small><strong id="localIp">در حال بررسی…</strong></div>
+        <div class="ip-cell"><small data-i18n="ipIsp">اپراتور / ISP</small><strong id="ispName">—</strong></div>
+        <div class="ip-cell"><small data-i18n="ipLocation">کشور / شهر تقریبی</small><strong id="ipLocation">—</strong></div>
+        <div class="ip-cell"><small data-i18n="ipVersion">نسخه IP</small><strong id="ipVersion">—</strong></div>
+        <div class="ip-cell"><small data-i18n="deviceInfo">دستگاه و سیستم‌عامل</small><strong id="deviceInfo">—</strong></div>
+        <div class="ip-cell"><small data-i18n="browserInfo">مرورگر</small><strong id="browserInfo">—</strong></div>
+      </div>
+      <div class="net-actions"><button class="ip-btn" id="lookupIp" type="button" data-i18n="lookupIp">نمایش اطلاعات اتصال</button></div>
+      <div class="tool-loading" id="ipStatus" aria-live="polite"></div>
+      <p class="privacy-note" data-i18n="ipPrivacy">با زدن دکمه، IP عمومی برای دریافت اطلاعات اپراتور و موقعیت تقریبی به سرویس بیرونی ipwho.is فرستاده می‌شود. اطلاعات در NetKhor ذخیره نمی‌شود. موقعیت تقریبی است.</p>
+    </article>
+    <article class="nettool-card speedtest-card reveal reveal-right">
+      <div class="speedtest-brand" aria-label="Speedtest by Ookla">
+        <div class="speedtest-logo" aria-hidden="true">
+          <svg viewBox="0 0 100 100" role="img">
+            <circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-width="8" opacity=".18"/>
+            <path d="M17 69 A38 38 0 1 1 83 69" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-dasharray="180 60"/>
+            <path class="speedtest-needle" d="M50 52 L73 27" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="50" cy="52" r="7" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="speedtest-wordmark"><strong>Speedtest</strong><span>by Ookla</span></div>
+      </div>
+      <div class="tool-head speedtest-copy"><div><h3 data-i18n="speedtestTitle">تست سرعت با Speedtest</h3><p data-i18n="speedtestDescription">برای سنجش سرعت دانلود، آپلود و پینگ اینترنتت، تست را اجرا کن.</p></div><span class="speedtest-live-dot" aria-hidden="true"></span></div>
+      <div class="net-actions speedtest-action"><a class="ookla-btn speedtest-main-btn" href="https://www.speedtest.net/" target="_blank" rel="noopener noreferrer" data-i18n="speedtestButton"><span>شروع تست سرعت</span><i aria-hidden="true">↗</i></a></div>
+      <div class="speedtest-scanline" aria-hidden="true"></div>
+    </article>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="section-label" data-i18n="featuresLabel">چرا نت‌خور؟</div>
+  <h2 class="section-title" data-i18n="featuresTitle">فقط چیزهای ضروری، بدون شلوغی</h2>
+  <p class="section-desc" data-i18n="featuresIntro">رابط کاربری تازه با تمرکز روی ابزار اصلی.</p>
+  <div class="feature-grid">
+    <article class="feature"><span class="feature-icon">↗</span><h3 data-i18n="f1Title">نمایش زنده</h3><p data-i18n="f1Text">حجم دریافت‌شده و سرعت تقریبی دانلود را در همان صفحه ببین.</p></article>
+    <article class="feature"><span class="feature-icon">∞</span><h3 data-i18n="f2Title">حالت نامحدود</h3><p data-i18n="f2Text">دانلود را بدون تعیین سقف شروع کن و هر زمان خواستی متوقفش کن.</p></article>
+    <article class="feature"><span class="feature-icon">◇</span><h3 data-i18n="f3Title">بدون نصب</h3><p data-i18n="f3Text">در مرورگر موبایل یا کامپیوتر بازش کن؛ نصب برنامه لازم نیست.</p></article>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="section-label" data-i18n="faqLabel">راهنمای کوتاه</div>
+  <h2 class="section-title" data-i18n="faqTitle">سؤال‌های پرتکرار</h2>
+  <div class="faq-list">
+    <details><summary data-i18n="q1">آیا واقعاً اینترنت مصرف می‌شود؟</summary><p data-i18n="a1">بله. ابزار داده را از سرویس تست سرعت Cloudflare دریافت می‌کند و تعداد بایت‌های دریافت‌شده را می‌شمارد. بنابراین مصرف واقعی است.</p></details>
+    <details><summary data-i18n="q2">حالت نامحدود یعنی چه؟</summary><p data-i18n="a2">یعنی ابزار سقف حجمی تعیین نمی‌کند؛ دانلود تا وقتی ادامه دارد که خودت دکمهٔ توقف را بزنی یا اتصال قطع شود.</p></details>
+    <details><summary data-i18n="q3">چرا عدد اپراتور ممکن است متفاوت باشد؟</summary><p data-i18n="a3">به‌خاطر سربار ارتباطی، گرد کردن اعداد و روش محاسبهٔ اپراتور، عدد این صفحه ممکن است دقیقاً با پنل اپراتور یکسان نباشد.</p></details>
+    <details><summary data-i18n="q4">NetKhor چه کاری انجام می‌دهد؟</summary><p data-i18n="a4">نت‌خور یک ابزار تحت وب برای دریافت داده از اینترنت، محاسبه حجم دریافت‌شده و نمایش اطلاعات عمومی اتصال است. برای استفاده معمولی نیازی به نصب برنامه نیست.</p></details>
+    <details><summary data-i18n="q5">آیا NetKhor می‌تواند مدل دقیق گوشی را تشخیص دهد؟</summary><p data-i18n="a5">نت‌خور از اطلاعاتی استفاده می‌کند که مرورگر و قابلیت‌های استاندارد دستگاه در اختیار صفحه می‌گذارند. در بعضی مرورگرها کد مدل گوشی قابل خواندن است و می‌توان آن را به نام تجاری دستگاه تبدیل کرد؛ اما برخی مرورگرها مدل را پنهان می‌کنند. در آن حالت به‌جای حدس زدن، «مدل در دسترس نیست» نمایش داده می‌شود.</p></details>
+    <details><summary data-i18n="q6">چرا نسخه اندروید ممکن است دقیق نمایش داده نشود؟</summary><p data-i18n="a6">بعضی مرورگرها نسخه سیستم‌عامل را برای حفظ حریم خصوصی کاهش می‌دهند یا پنهان می‌کنند. نت‌خور ابتدا از اطلاعات دقیق‌تر User-Agent Client Hints استفاده می‌کند و اگر نسخه معتبر در دسترس نباشد، نسخه‌ای حدسی مثل Android 10 نشان نمی‌دهد.</p></details>
+    <details><summary data-i18n="q7">چرا دستگاه من فقط Android Device نمایش داده می‌شود؟</summary><p data-i18n="a7">این یعنی مرورگر نام یا کد دقیق مدل را در اختیار سایت نگذاشته است. تشخیص خودکار فقط تا حد اطلاعات مجاز مرورگر ممکن است؛ سایت نباید برای کامل‌کردن کادر، مدل گوشی را حدس بزند.</p></details>
+    <details><summary data-i18n="q8">آیا NetKhor اپراتور اینترنت را تشخیص می‌دهد؟</summary><p data-i18n="a8">با درخواست شما، IP عمومی به سرویس اطلاعات IP فرستاده می‌شود و نام سازمان یا ISP مرتبط با آن IP نمایش داده می‌شود. در اینترنت موبایل ممکن است نام اپراتور، شرکت بالادستی یا شبکه خروجی دیده شود؛ بنابراین نتیجه همیشه نام تجاری سیم‌کارت نیست.</p></details>
+    <details><summary data-i18n="q9">آیا موقعیت مکانی نمایش‌داده‌شده دقیق است؟</summary><p data-i18n="a9">خیر. شهر و کشور از روی IP تخمین زده می‌شوند و ممکن است به‌دلیل VPN، پراکسی، شبکه اپراتور یا پایگاه داده سرویس‌دهنده با محل واقعی شما تفاوت داشته باشند. NetKhor برای این بخش به GPS دسترسی نمی‌گیرد.</p></details>
+    <details><summary data-i18n="q10">IP عمومی با IP داخلی چه تفاوتی دارد؟</summary><p data-i18n="a10">IP عمومی آدرسی است که سرویس‌های اینترنتی معمولاً از آن اتصال شما را می‌بینند. IP داخلی در شبکه محلی مثل Wi-Fi یا پشت NAT اپراتور استفاده می‌شود. ابزار فعلی نت‌خور IP عمومی را نشان می‌دهد.</p></details>
+    <details><summary data-i18n="q11">تست سرعت Ookla داخل NetKhor اجرا می‌شود؟</summary><p data-i18n="a11">در نسخه فعلی، دکمه تست به وب‌سایت رسمی Speedtest by Ookla می‌رود. برای قراردادن موتور تست و نتایج مستقیم داخل NetKhor، دسترسی یا مجوز رسمی SDK یا محصول تجاری Ookla لازم است.</p></details>
+    <details><summary data-i18n="q12">چطور سریع‌ترین سرور تست سرعت را انتخاب کنم؟</summary><p data-i18n="a12">در صفحه رسمی Speedtest می‌توانی انتخاب خودکار سرور را به‌کار ببری یا از فهرست، سرور دیگری انتخاب کنی. انتخاب سرور با پینگ کمتر معمولاً شروع خوبی است، اما الزاماً بیشترین سرعت دانلود را تضمین نمی‌کند.</p></details>
+    <details><summary data-i18n="q13">تست سرعت چقدر اینترنت مصرف می‌کند؟</summary><p data-i18n="a13">مقدار مصرف به سرعت اتصال، مدت تست و تنظیمات سرویس تست بستگی دارد. تست کامل می‌تواند چندین مگابایت یا بیشتر داده مصرف کند؛ اگر بسته محدود داری، این موضوع را در نظر بگیر.</p></details>
+    <details><summary data-i18n="q14">Ping و Jitter و Packet Loss چه هستند؟</summary><p data-i18n="a14">Ping زمان رفت‌وبرگشت پاسخ شبکه است. Jitter تغییرات پینگ در طول زمان را نشان می‌دهد. Packet Loss درصد بسته‌هایی است که به مقصد نمی‌رسند. پینگ و جیتر کمتر و Packet Loss نزدیک صفر معمولاً بهتر است.</p></details>
+    <details><summary data-i18n="q15">آیا اطلاعات IP و دستگاه ذخیره می‌شوند؟</summary><p data-i18n="a15">در نسخه فعلی، با زدن دکمه اطلاعات IP برای دریافت ISP و موقعیت تقریبی به سرویس بیرونی فرستاده می‌شود و کد صفحه آن را در پایگاه داده NetKhor ذخیره نمی‌کند. مرورگر و سرویس بیرونی ممکن است طبق سیاست‌های خودشان داده‌های فنی را پردازش کنند.</p></details>
+    
+    <details><summary data-i18n="q17">آیا NetKhor روی موبایل و کامپیوتر کار می‌کند؟</summary><p data-i18n="a17">بله، صفحه برای مرورگر موبایل و دسکتاپ طراحی شده است. امکانات قابل تشخیص دستگاه ممکن است با توجه به مرورگر، سیستم‌عامل و سطح دسترسی متفاوت باشند.</p></details>
+    <details><summary data-i18n="q18">اگر اطلاعات دستگاه یا IP نمایش داده نشد چه کنم؟</summary><p data-i18n="a18">اتصال اینترنت را بررسی کن، صفحه را دوباره بارگذاری کن و در صورت امکان با مرورگر به‌روز امتحان کن. اگر مرورگر اطلاعات مدل یا نسخه سیستم‌عامل را پنهان کرده باشد، نمایش دقیق آن از داخل یک وب‌سایت ممکن نیست.</p></details>
+    <details><summary data-i18n="sessionFaqQ">زمان و مدت مصرف اینترنت چگونه محاسبه می‌شود؟</summary><p data-i18n="sessionFaqA">از لحظه فشردن شروع، زمان آغاز ثبت می‌شود. نت‌خور مدت سپری‌شده را با ساعت، دقیقه و ثانیه و در صورت طولانی‌شدن با روز نمایش می‌دهد. هنگام توقف یا پایان خودکار، زمان پایان هم ثبت می‌شود. تاریخ شروع و پایان در چند تقویم رایج (شمسی، میلادی، قمری، عبری و بودایی) و بر اساس ساعت محلی دستگاه نمایش داده می‌شود. اگر صفحه بسته یا تازه‌سازی شود، گزارش همان نوبت در این نسخه باقی نمی‌ماند.</p></details>
+  </div>
+</section>
+</main>
+<footer><span class="footer-brand">Net<span>Khor</span></span><span data-i18n="footerText">یک ابزار تحت وب برای مشاهده و کنترل دانلود داده.</span><span>© <span id="year"></span> NetKhor</span></footer>
+</div>
+
+<script>
+localStorage.removeItem("netkhor_profile_v1"); localStorage.removeItem("netkhor_usage_v1");
+const translations={
+fa:{
+navTool:"ابزار مصرف اینترنت",navFeatures:"امکانات",navFaq:"راهنما",kicker:"ابزار سادهٔ مصرف داده",
+heroTitle:'اینترنتت را<br><span class="accent">هوشمندانه</span> مدیریت کن.',heroText:"نت‌خور یک ابزار سبک و ساده برای دریافت داده از اینترنت و مشاهدهٔ حجم مصرف‌شده در همان لحظه است؛ بدون نصب نرم‌افزار.",heroCta:"شروع ابزار ←",heroMore:"بیشتر بدان",heroNote:"کنترل دانلود دست خودت است؛ هر زمان خواستی می‌توانی متوقفش کنی.",floatOne:"کنترل مصرف",floatTwo:"سبک و تحت وب",toolLabel:"ابزار اصلی",toolHeading:"مصرف دادهٔ اینترنت",toolIntro:"مقدار دانلود را انتخاب کن، شروع را بزن و حجم دریافتی را زنده دنبال کن.",cardTitle:"دانلود داده",cardSubtitle:"نمایش حجم واقعی دریافت‌شده در این نشست",ready:"آماده",metricUsed:"حجم دریافت‌شده",metricSpeed:"سرعت تقریبی",metricTarget:"هدف دانلود",selectLabel:"مقدار دانلود",start:"▶ شروع دانلود",stop:"■ توقف",notice:"توجه: این ابزار واقعاً داده از اینترنت دریافت می‌کند و ممکن است از بستهٔ اینترنتت کم کند. حالت نامحدود تا زمانی ادامه دارد که خودت متوقفش کنی. میزان محاسبه‌شده ممکن است با آمار اپراتور کمی تفاوت داشته باشد.",featuresLabel:"چرا نت‌خور؟",featuresTitle:"فقط چیزهای ضروری، بدون شلوغی",featuresIntro:"رابط کاربری تازه با تمرکز روی ابزار اصلی.",f1Title:"نمایش زنده",f1Text:"حجم دریافت‌شده و سرعت تقریبی دانلود را در همان صفحه ببین.",f2Title:"حالت نامحدود",f2Text:"دانلود را بدون تعیین سقف شروع کن و هر زمان خواستی متوقفش کن.",f3Title:"بدون نصب",f3Text:"در مرورگر موبایل یا کامپیوتر بازش کن؛ نصب برنامه لازم نیست.",faqLabel:"راهنمای کوتاه",faqTitle:"سؤال‌های پرتکرار",q1:"آیا واقعاً اینترنت مصرف می‌شود؟",a1:"بله. ابزار داده را از سرویس تست سرعت Cloudflare دریافت می‌کند و تعداد بایت‌های دریافت‌شده را می‌شمارد. بنابراین مصرف واقعی است.",q2:"حالت نامحدود یعنی چه؟",a2:"یعنی ابزار سقف حجمی تعیین نمی‌کند؛ دانلود تا وقتی ادامه دارد که خودت دکمهٔ توقف را بزنی یا اتصال قطع شود.",q3:"چرا عدد اپراتور ممکن است متفاوت باشد؟",a3:"به‌خاطر سربار ارتباطی، گرد کردن اعداد و روش محاسبهٔ اپراتور، عدد این صفحه ممکن است دقیقاً با پنل اپراتور یکسان نباشد.",q4:"NetKhor چه کاری انجام می‌دهد؟",a4:"نت‌خور یک ابزار تحت وب برای دریافت داده از اینترنت، محاسبه حجم دریافت‌شده و نمایش اطلاعات عمومی اتصال است. برای استفاده معمولی نیازی به نصب برنامه نیست.",q5:"آیا NetKhor می‌تواند مدل دقیق گوشی را تشخیص دهد؟",a5:"نت‌خور از اطلاعاتی استفاده می‌کند که مرورگر و قابلیت‌های استاندارد دستگاه در اختیار صفحه می‌گذارند. در بعضی مرورگرها کد مدل گوشی قابل خواندن است و می‌توان آن را به نام تجاری دستگاه تبدیل کرد؛ اما برخی مرورگرها مدل را پنهان می‌کنند. در آن حالت به‌جای حدس زدن، «مدل در دسترس نیست» نمایش داده می‌شود.",q6:"چرا نسخه اندروید ممکن است دقیق نمایش داده نشود؟",a6:"بعضی مرورگرها نسخه سیستم‌عامل را برای حفظ حریم خصوصی کاهش می‌دهند یا پنهان می‌کنند. نت‌خور ابتدا از اطلاعات دقیق‌تر User-Agent Client Hints استفاده می‌کند و اگر نسخه معتبر در دسترس نباشد، نسخه‌ای حدسی مثل Android 10 نشان نمی‌دهد.",q7:"چرا دستگاه من فقط Android Device نمایش داده می‌شود؟",a7:"این یعنی مرورگر نام یا کد دقیق مدل را در اختیار سایت نگذاشته است. تشخیص خودکار فقط تا حد اطلاعات مجاز مرورگر ممکن است؛ سایت نباید برای کامل‌کردن کادر، مدل گوشی را حدس بزند.",q8:"آیا NetKhor اپراتور اینترنت را تشخیص می‌دهد؟",a8:"با درخواست شما، IP عمومی به سرویس اطلاعات IP فرستاده می‌شود و نام سازمان یا ISP مرتبط با آن IP نمایش داده می‌شود. در اینترنت موبایل ممکن است نام اپراتور، شرکت بالادستی یا شبکه خروجی دیده شود؛ بنابراین نتیجه همیشه نام تجاری سیم‌کارت نیست.",q9:"آیا موقعیت مکانی نمایش‌داده‌شده دقیق است؟",a9:"خیر. شهر و کشور از روی IP عمومی و محل خروجی ترافیک تخمین زده می‌شوند؛ ممکن است به‌دلیل VPN، پراکسی، مسیریابی بین‌المللی اپراتور یا خطای پایگاه داده، کشوری مثل آلمان نمایش داده شود درحالی‌که شما در ایران هستید. این نتیجه محل واقعی دستگاه را ثابت نمی‌کند و NetKhor برای این بخش GPS نمی‌گیرد.",q10:"IP عمومی با IP داخلی چه تفاوتی دارد؟",a10:"IP عمومی آدرسی است که سرویس‌های اینترنتی معمولاً از آن اتصال شما را می‌بینند. IP داخلی در شبکه محلی مثل Wi-Fi استفاده می‌شود. نت‌خور تلاش می‌کند آن را از WebRTC بخواند؛ اما Chrome و بعضی مرورگرها برای حفظ حریم خصوصی، IP محلی را با نام mDNS مثل آدرس ‎.local پنهان می‌کنند. در این حالت یک وب‌سایت عادی نمی‌تواند IP واقعی را بازیابی کند.",q11:"تست سرعت Ookla داخل NetKhor اجرا می‌شود؟",a11:"در نسخه فعلی، دکمه تست به وب‌سایت رسمی Speedtest by Ookla می‌رود. برای قراردادن موتور تست و نتایج مستقیم داخل NetKhor، دسترسی یا مجوز رسمی SDK یا محصول تجاری Ookla لازم است.",q12:"چطور سریع‌ترین سرور تست سرعت را انتخاب کنم؟",a12:"در صفحه رسمی Speedtest می‌توانی انتخاب خودکار سرور را به‌کار ببری یا از فهرست، سرور دیگری انتخاب کنی. انتخاب سرور با پینگ کمتر معمولاً شروع خوبی است، اما الزاماً بیشترین سرعت دانلود را تضمین نمی‌کند.",q13:"تست سرعت چقدر اینترنت مصرف می‌کند؟",a13:"مقدار مصرف به سرعت اتصال، مدت تست و تنظیمات سرویس تست بستگی دارد. تست کامل می‌تواند چندین مگابایت یا بیشتر داده مصرف کند؛ اگر بسته محدود داری، این موضوع را در نظر بگیر.",q14:"Ping و Jitter و Packet Loss چه هستند؟",a14:"Ping زمان رفت‌وبرگشت پاسخ شبکه است. Jitter تغییرات پینگ در طول زمان را نشان می‌دهد. Packet Loss درصد بسته‌هایی است که به مقصد نمی‌رسند. پینگ و جیتر کمتر و Packet Loss نزدیک صفر معمولاً بهتر است.",q15:"آیا اطلاعات IP و دستگاه ذخیره می‌شوند؟",a15:"در نسخه فعلی، با زدن دکمه اطلاعات IP برای دریافت ISP و موقعیت تقریبی به سرویس بیرونی فرستاده می‌شود و کد صفحه آن را در پایگاه داده NetKhor ذخیره نمی‌کند. مرورگر و سرویس بیرونی ممکن است طبق سیاست‌های خودشان داده‌های فنی را پردازش کنند.",q17:"آیا NetKhor روی موبایل و کامپیوتر کار می‌کند؟",a17:"بله، صفحه برای مرورگر موبایل و دسکتاپ طراحی شده است. امکانات قابل تشخیص دستگاه ممکن است با توجه به مرورگر، سیستم‌عامل و سطح دسترسی متفاوت باشند.",q18:"اگر اطلاعات دستگاه یا IP نمایش داده نشد چه کنم؟",a18:"اتصال اینترنت را بررسی کن، صفحه را دوباره بارگذاری کن و در صورت امکان با مرورگر به‌روز امتحان کن. اگر مرورگر اطلاعات مدل یا نسخه سیستم‌عامل را پنهان کرده باشد، نمایش دقیق آن از داخل یک وب‌سایت ممکن نیست.",speedtestTitle:"تست سرعت با Speedtest",speedtestDescription:"برای سنجش سرعت دانلود، آپلود و پینگ اینترنتت، تست را اجرا کن.",speedtestButton:"شروع تست سرعت",speedChartTitle:"نمودار سرعت اینترنت",speedChartUnit:"Mbps",dataChartTitle:"نمودار حجم مصرف‌شده",dataChartUnit:"MB",liveSpeedLabel:"سرعت لحظه‌ای دریافت",liveSpeedHint:"سرعت در طول دانلود بالا و پایین می‌شود.",sessionSummaryLabel:"گزارش این نوبت",elapsedLabel:"مدت زمان سپری‌شده:",sessionStartLabel:"زمان شروع",sessionStopLabel:"زمان توقف",calendarPersian:"هجری شمسی",calendarGregorian:"میلادی",calendarIslamic:"هجری قمری",calendarHebrew:"عبری",calendarBuddhist:"بودایی",sessionFaqQ:"زمان و مدت مصرف اینترنت چگونه محاسبه می‌شود؟",sessionFaqA:"از لحظه فشردن شروع، زمان آغاز ثبت می‌شود. نت‌خور مدت سپری‌شده را با ساعت، دقیقه و ثانیه و در صورت طولانی‌شدن با روز نمایش می‌دهد. هنگام توقف یا پایان خودکار، زمان پایان هم ثبت می‌شود. تاریخ شروع و پایان در چند تقویم رایج (شمسی، میلادی، قمری، عبری و بودایی) و بر اساس ساعت محلی دستگاه نمایش داده می‌شود. اگر صفحه بسته یا تازه‌سازی شود، گزارش همان نوبت در این نسخه باقی نمی‌ماند.",footerText:"یک ابزار تحت وب برای مشاهده و کنترل دانلود داده.",statusRunning:"در حال دانلود",statusDone:"کامل شد",statusStopped:"متوقف شد",statusError:"خطا در اتصال",statusReady:"آماده",noteRunning:"دریافت داده فعال است. برای پایان، دکمهٔ توقف را بزن.",noteDone:"حجم انتخاب‌شده دریافت شد.",noteStopped:"دانلود به درخواست شما متوقف شد.",noteError:"اتصال برقرار نشد یا سرویس پاسخ مناسبی نداد. دوباره تلاش کن.",noteIdle:"برای شروع، مقدار دانلود را انتخاب کن.",infinite:"∞ نامحدود",navNetTools:"ابزارهای شبکه",netToolsLabel:"NETKHOR TOOLS",netToolsTitle:"ابزارهای شبکه",netToolsIntro:"اطلاعات اتصال و تست کامل سرعت اینترنت.",ipTitle:"IP و اطلاعات اتصال",ipIntro:"برای مشاهده اطلاعات عمومی اتصال، دکمه زیر را بزن.",ipPrivate:"با درخواست شما",ipAddress:"IP عمومی",ipLocalAddress:"IP داخلی شبکه",ipIsp:"اپراتور / ISP",ipLocation:"موقعیت تقریبی IP (خروجی شبکه)",ipVersion:"نسخه IP",deviceInfo:"دستگاه و سیستم‌عامل",browserInfo:"مرورگر",lookupIp:"نمایش اطلاعات اتصال",ipPrivacy:"با زدن دکمه، IP عمومی برای دریافت اطلاعات اپراتور و موقعیت تقریبی به سرویس بیرونی ipwho.is فرستاده می‌شود. اطلاعات در NetKhor ذخیره نمی‌شود. موقعیت تقریبی است.",},
+en:{
+navTool:"Data usage",navFeatures:"Features",navFaq:"Help",kicker:"A simple data-use tool",
+heroTitle:'Take control of<br><span class="accent">your data.</span>',heroText:"NetKhor is a lightweight browser tool that downloads data and shows the amount received in real time. No software installation required.",heroCta:"Open the tool ↓",heroMore:"Explore features",heroNote:"You stay in control. Stop the download whenever you want.",floatOne:"Usage control",floatTwo:"Lightweight · Web-based",toolLabel:"MAIN TOOL",toolHeading:"Internet data download",toolIntro:"Choose a download amount, press start, and watch received data in real time.",cardTitle:"Data download",cardSubtitle:"Actual received data during this session",ready:"Ready",metricUsed:"Data received",metricSpeed:"Approx. speed",metricTarget:"Download target",selectLabel:"Download amount",start:"▶ Start download",stop:"■ Stop",notice:"Heads up: this tool really downloads data and may use your mobile or Wi-Fi allowance. Unlimited mode continues until you stop it. The measured amount may differ slightly from your carrier's usage counter.",featuresLabel:"WHY NETHOR?",featuresTitle:"Just what you need. Nothing extra.",featuresIntro:"A redesigned interface focused on the core tool.",f1Title:"Live monitoring",f1Text:"See received data and approximate download speed on the same screen.",f2Title:"Unlimited mode",f2Text:"Start without a data cap and stop whenever you choose.",f3Title:"No installation",f3Text:"Open it in a mobile or desktop browser. No app required.",faqLabel:"QUICK GUIDE",faqTitle:"Frequently asked questions",q1:"Does it really use internet data?",a1:"Yes. The tool downloads data from Cloudflare's speed-test service and counts the received bytes. This is real data usage.",q2:"What does unlimited mode mean?",a2:"There is no preset data limit. The download continues until you press Stop or the connection is interrupted.",q3:"Why might my carrier show a different amount?",a3:"Network overhead, rounding, and carrier measurement methods can make the carrier's counter differ slightly from this page.",q4:"What does NetKhor do?",a4:"NetKhor is a browser-based tool for downloading data, measuring received bytes, and showing public connection details. No app installation is needed for normal use.",q5:"Can NetKhor detect my exact phone model?",a5:"NetKhor uses information exposed by the browser and standard device APIs. Some browsers expose a model code that can be mapped to a commercial device name; others hide it. When unavailable, NetKhor shows that the model cannot be identified instead of guessing.",q6:"Why might the Android version be inaccurate or missing?",a6:"Some browsers reduce or hide operating-system details for privacy. NetKhor first checks the more detailed User-Agent Client Hints API. If a reliable version is unavailable, it will not invent one such as Android 10.",q7:"Why does my device only show Android Device?",a7:"That means the browser did not expose the exact model name or model code. Automatic detection is limited to information the browser allows a website to access; the site should not guess the model.",q8:"Can NetKhor identify my internet provider?",a8:"When you request an IP lookup, the public IP is sent to an IP-information service, which returns the ISP or network organization associated with it. On mobile networks this may show an upstream carrier or exit network rather than the SIM brand.",q9:"Is the displayed location exact?",a9:"No. City and country are estimated from the public IP and the network exit point. A VPN, proxy, international carrier routing, or an inaccurate IP database may show a country such as Germany even when you are in Iran. This does not prove the device's physical location. NetKhor does not request GPS for this feature.",q10:"What is the difference between public and private IP?",a10:"A public IP is the address internet services usually see for your connection. A private IP is used inside your local network. NetKhor checks WebRTC host candidates, but Chrome may replace the local address with an mDNS .local name for privacy. A normal website cannot recover the hidden address.",q11:"Does the Ookla speed test run inside NetKhor?",a11:"In the current version, the test button opens the official Speedtest by Ookla website. Embedding the test engine and receiving results directly inside NetKhor requires official SDK access or an Ookla commercial product/license.",q12:"How do I choose the fastest speed-test server?",a12:"On the official Speedtest page, you can use automatic server selection or choose another server from the list. A lower-ping server is often a good starting point, but it does not guarantee the highest download speed.",q13:"How much data does a speed test use?",a13:"Usage depends on connection speed, test duration, and the test service's settings. A full test may use several megabytes or more, so keep this in mind if your data allowance is limited.",q14:"What are Ping, Jitter, and Packet Loss?",a14:"Ping is the round-trip response time. Jitter measures how much ping varies over time. Packet Loss is the percentage of packets that fail to reach their destination. Lower ping and jitter and packet loss close to zero are generally better.",q15:"Does NetKhor store my IP or device details?",a15:"In the current version, pressing the lookup button sends your public IP to an external service to retrieve ISP and approximate location details. The page code does not save these details in a NetKhor database. The browser and external provider may process technical data under their own policies.",q17:"Does NetKhor work on phones and computers?",a17:"Yes. The page is designed for mobile and desktop browsers. Which device details can be detected depends on the browser, operating system, and available permissions.",q18:"What if my device or IP details do not appear?",a18:"Check your internet connection, reload the page, and try an up-to-date browser. If the browser hides the model or operating-system version, a website cannot reliably display that exact detail.",speedtestTitle:"Speed test with Speedtest",speedtestDescription:"Run a test to measure your download, upload and ping.",speedtestButton:"Start speed test",speedChartTitle:"Internet speed chart",speedChartUnit:"Mbps",dataChartTitle:"Data usage chart",dataChartUnit:"MB",liveSpeedLabel:"Live download speed",liveSpeedHint:"The speed rises and falls while downloading.",sessionSummaryLabel:"This session",elapsedLabel:"Elapsed time:",sessionStartLabel:"Started",sessionStopLabel:"Stopped",calendarPersian:"Solar Hijri",calendarGregorian:"Gregorian",calendarIslamic:"Islamic Hijri",calendarHebrew:"Hebrew",calendarBuddhist:"Buddhist",sessionFaqQ:"How are session time and data usage measured?",sessionFaqA:"The start time is recorded when you press Start. NetKhor shows elapsed time in hours, minutes and seconds, and adds days for longer sessions. When you stop or the download completes, it records the end time. Start and end dates are shown in several common calendars (Solar Hijri, Gregorian, Islamic Hijri, Hebrew and Buddhist), using the device's local time zone. In this version, the session report is not retained if the page is closed or refreshed.", footerText:"A browser-based tool for monitoring and controlling data downloads.",statusRunning:"Downloading",statusDone:"Completed",statusStopped:"Stopped",statusError:"Connection error",statusReady:"Ready",noteRunning:"Data download is active. Press Stop when you are finished.",noteDone:"The selected amount has been downloaded.",noteStopped:"The download was stopped.",noteError:"The connection failed or the service did not respond correctly. Please try again.",noteIdle:"Choose a download amount to begin.",infinite:"∞ Unlimited",navNetTools:"Network tools",netToolsLabel:"NETKHOR TOOLS",netToolsTitle:"Network tools",netToolsIntro:"Connection details and a full internet speed test.",ipTitle:"IP & connection details",ipIntro:"Press the button to view public connection information.",ipPrivate:"On request",ipAddress:"Public IP",ipLocalAddress:"Local network IP",ipIsp:"Provider / ISP",ipLocation:"Approx. IP location (network exit)",ipVersion:"IP version",deviceInfo:"Device & operating system",browserInfo:"Browser",lookupIp:"Show connection details",ipPrivacy:"When you press the button, your public IP is sent to the external ipwho.is service to retrieve provider and approximate location details. NetKhor does not store this information. Location is approximate.",}};
+let language="fa",running=false,controller=null,totalBytes=0,startedAt=0,lastSampleAt=0,lastSampleBytes=0,sessionStartDate=null,sessionEndDate=null,sessionTimer=null;
+let speedHistory=[],dataHistory=[];
+const el=id=>document.getElementById(id);
+const fmtBytes=n=>{const mb=n/1048576;return mb<0.01?(n/1024).toFixed(1)+" KB":mb.toFixed(2)+" MB"};
+function fmtDuration(ms){let seconds=Math.max(0,Math.floor(ms/1000));const days=Math.floor(seconds/86400);seconds%=86400;const hours=Math.floor(seconds/3600);seconds%=3600;const minutes=Math.floor(seconds/60);seconds%=60;const pad=n=>String(n).padStart(2,"0");return (days?days+"d ":"")+pad(hours)+":"+pad(minutes)+":"+pad(seconds)}
+function calendarDate(date,calendar,locale){try{return new Intl.DateTimeFormat(locale+"-u-ca-"+calendar,{year:"numeric",month:"long",day:"numeric"}).format(date)}catch(_){return "—"}}
+function renderCalendarDates(date,targetId){const node=el(targetId);if(!date){node.innerHTML="";return}const rows=[["persian",t("calendarPersian"),"fa-IR"],["gregory",t("calendarGregorian"),"en-GB"],["islamic-umalqura",t("calendarIslamic"),"ar-SA"],["hebrew",t("calendarHebrew"),"he-IL"],["buddhist",t("calendarBuddhist"),"th-TH"]];node.innerHTML=rows.map(([cal,label,locale])=>`<span>${label}: ${calendarDate(date,cal,locale)}</span>`).join("")}
+function drawLineChart(canvasId,values,unit){
+ const canvas=el(canvasId);if(!canvas)return;
+ const rect=canvas.getBoundingClientRect();if(!rect.width)return;
+ const dpr=window.devicePixelRatio||1,w=rect.width,h=rect.height;
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+ const left=38,right=10,top=12,bottom=25,pw=w-left-right,ph=h-top-bottom;
+ ctx.clearRect(0,0,w,h);
+ const max=Math.max(1,...values.map(v=>v.y))*1.12;
+ ctx.font="11px system-ui";ctx.textAlign="right";ctx.textBaseline="middle";
+ for(let i=0;i<=4;i++){
+  const y=top+ph*i/4;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);
+  ctx.strokeStyle="rgba(148,163,184,.20)";ctx.lineWidth=1;ctx.stroke();
+  const label=(max*(1-i/4));ctx.fillStyle="rgba(148,163,184,.85)";
+  ctx.fillText(label>=100?Math.round(label):label.toFixed(1),left-7,y);
+ }
+ if(values.length>1){
+  ctx.beginPath();
+  values.forEach((v,i)=>{const x=left+(i/(Math.max(1,values.length-1)))*pw;const y=top+ph-(Math.min(v.y,max)/max)*ph;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});
+  ctx.strokeStyle="#26d6b2";ctx.lineWidth=2.4;ctx.lineJoin="round";ctx.lineCap="round";ctx.stroke();
+  const last=values[values.length-1],lx=left+pw,ly=top+ph-(Math.min(last.y,max)/max)*ph;
+  ctx.beginPath();ctx.arc(lx,ly,3.5,0,Math.PI*2);ctx.fillStyle="#26d6b2";ctx.fill();
+ }
+ ctx.fillStyle="rgba(148,163,184,.85)";ctx.textAlign="left";ctx.fillText("0",left,h-9);ctx.textAlign="right";ctx.fillText(unit,w-right,h-9);
+}
+function renderCharts(){
+ drawLineChart("speedChart",speedHistory,"Mbps");
+ drawLineChart("dataChart",dataHistory,"MB");
+}
+function addChartSample(speed){
+ const seconds=sessionStartDate?(Date.now()-sessionStartDate.getTime())/1000:0;
+ speedHistory.push({x:seconds,y:Math.max(0,speed)});
+ dataHistory.push({x:seconds,y:totalBytes/1048576});
+ if(speedHistory.length>90)speedHistory.shift();
+ if(dataHistory.length>90)dataHistory.shift();
+ renderCharts();
+}
+function renderSession(){el("sessionBytes").textContent=fmtBytes(totalBytes);const end=sessionEndDate?sessionEndDate.getTime():Date.now();el("elapsedTime").textContent=sessionStartDate?fmtDuration(end-sessionStartDate.getTime()):"00:00:00";el("sessionStartTime").textContent=sessionStartDate?new Intl.DateTimeFormat(language==="fa"?"fa-IR":"en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(sessionStartDate):"—";el("sessionStopTime").textContent=sessionEndDate?new Intl.DateTimeFormat(language==="fa"?"fa-IR":"en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(sessionEndDate):(running?(language==="fa"?"در حال اجرا":"Running"):(language==="fa"?"هنوز متوقف نشده":"Not stopped yet"));renderCalendarDates(sessionStartDate,"sessionStartDates");renderCalendarDates(sessionEndDate,"sessionStopDates")}
+function finishSession(){if(sessionStartDate&&!sessionEndDate)sessionEndDate=new Date();if(sessionTimer){clearInterval(sessionTimer);sessionTimer=null}renderSession()}
+
+function t(k){return translations[language][k]||translations.en[k]||k}
+function setStatus(key){el("status").textContent=t(key)}
+function setNote(key){el("notice").textContent=t(key)}
+function updateTarget(){const v=el("target").value;el("targetText").textContent=v==="infinite"?t("infinite"):v+" MB"}
+function applyLanguage(next){
+ language=next;document.documentElement.lang=next;document.documentElement.dir=next==="fa"?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(node=>{const key=node.dataset.i18n;if(translations[next][key]!==undefined)node.textContent=translations[next][key]});
+ document.querySelectorAll("[data-i18n-html]").forEach(node=>{const key=node.dataset.i18nHtml;if(translations[next][key]!==undefined)node.innerHTML=translations[next][key]});
+ el("langBtn").textContent=next==="fa"?"🇬🇧 English":"🇮🇷 فارسی";
+ el("target").options[0].text="10 MB";el("target").options[1].text="50 MB";el("target").options[2].text="100 MB";el("target").options[3].text="250 MB";el("target").options[4].text="500 MB";el("target").options[5].text=next==="fa"?"♾️ نامحدود":"∞ Unlimited";
+ updateTarget();renderSession();renderCharts();detectLocalIp();if(!running)setStatus("statusReady");
+}
+
+el("langBtn").addEventListener("click",()=>applyLanguage(language==="fa"?"en":"fa"));
+el("target").addEventListener("change",updateTarget);
+el("year").textContent=new Date().getFullYear();
+function resetMetrics(){totalBytes=0;speedHistory=[];dataHistory=[];addChartSample(0);el("used").textContent="0 MB";el("speed").textContent="0 Mbps";el("liveSpeed").textContent="0.00 Mbps";el("bar").style.width="0%";renderSession()}
+function stopDownload(reason="stopped"){
+ 
+ finishSession();el("liveSpeed").textContent="0.00 Mbps";
+ if(controller)controller.abort();
+ running=false;el("start").disabled=false;el("stop").disabled=true;el("target").disabled=false;
+ if(reason==="stopped"){setStatus("statusStopped");setNote("noteStopped")}
+}
+el("stop").addEventListener("click",()=>stopDownload("stopped"));
+el("start").addEventListener("click",async()=>{
+ if(running)return;
+ running=true;controller=new AbortController();const signal=controller.signal;
+ totalBytes=0;startedAt=performance.now();lastSampleAt=startedAt;lastSampleBytes=0;sessionStartDate=new Date();sessionEndDate=null;if(sessionTimer)clearInterval(sessionTimer);
+ const selection=el("target").value,limit=selection==="infinite"?Infinity:Number(selection)*1048576;
+ el("start").disabled=true;el("stop").disabled=false;el("target").disabled=true;
+ resetMetrics();renderSession();sessionTimer=setInterval(renderSession,250);setStatus("statusRunning");setNote("noteRunning");
+ try{
+  while(running&&totalBytes<limit){
+   const chunk=Math.min(4*1048576,limit-totalBytes);
+   const url="https://speed.cloudflare.com/__down?bytes="+Math.max(1,Math.ceil(chunk))+"&_="+Date.now()+"_"+Math.random().toString(36).slice(2);
+   const response=await fetch(url,{signal,cache:"no-store"});
+   if(!response.ok||!response.body)throw new Error("Download request failed: "+response.status);
+   const reader=response.body.getReader();
+   while(running){
+    const part=await reader.read();if(part.done)break;
+    totalBytes+=part.value.byteLength;
+    const now=performance.now(),delta=Math.max((now-lastSampleAt)/1000,.05);
+    const mbps=((totalBytes-lastSampleBytes)*8/delta)/1000000;
+    el("used").textContent=fmtBytes(totalBytes);el("speed").textContent=mbps.toFixed(2)+" Mbps";el("liveSpeed").textContent=mbps.toFixed(2)+" Mbps";addChartSample(mbps);renderSession();
+    if(Number.isFinite(limit))el("bar").style.width=Math.min(100,totalBytes/limit*100)+"%";
+    else el("bar").style.width=(12+(Math.sin(now/850)+1)*8)+"%";
+    lastSampleAt=now;lastSampleBytes=totalBytes;
+    if(totalBytes>=limit){running=false;break}
+   }
+   try{await reader.cancel()}catch(_){}
+  }
+  if(totalBytes>=limit){running=false;el("bar").style.width="100%";setStatus("statusDone");setNote("noteDone");finishSession();el("liveSpeed").textContent="0.00 Mbps"}
+ }catch(err){
+  if(err.name!=="AbortError"){running=false;finishSession();el("liveSpeed").textContent="0.00 Mbps";setStatus("statusError");setNote("noteError")}
+ }
+ if(!running){if(sessionStartDate&&!sessionEndDate)finishSession();el("start").disabled=false;el("stop").disabled=true;el("target").disabled=false;controller=null}
+});
+
+// Automatic device detection only. Never ask visitors to type device details.
+const MODEL_NAMES={
+ "M2102J20SG":"POCO X3 Pro", "M2102J20SI":"POCO X3 Pro",
+ "M2007J20CG":"POCO X3 NFC", "M2007J20CT":"POCO X3 NFC",
+ "M2101K6G":"Redmi Note 10 Pro", "M2101K6R":"Redmi Note 10 Pro",
+ "M2012K11AG":"Redmi K40 / POCO F3", "M2012K11AC":"Redmi K40",
+ "2201116SG":"Redmi Note 11", "2201116TG":"Redmi Note 11"
+};
+function browserName(ua){
+ if(/Edg\//.test(ua))return "Microsoft Edge";
+ if(/SamsungBrowser\//.test(ua))return "Samsung Internet";
+ if(/OPR\//.test(ua))return "Opera";
+ if(/Firefox\//.test(ua))return "Firefox";
+ if(/Chrome\//.test(ua))return "Chrome";
+ if(/Safari\//.test(ua))return "Safari";
+ return "Unknown browser";
+}
+function modelFromUA(ua){
+ const code=(ua.match(/\b[A-Z0-9]{5,}-[A-Z0-9]{2,}\b/)||[])[0]||"";
+ if(code && MODEL_NAMES[code])return MODEL_NAMES[code];
+ const androidPart=(ua.match(/Android[^;)]*;\s*([^;)]+?)(?:\s+Build|\))/i)||[])[1]||"";
+ const cleaned=androidPart.replace(/;\s*wv$/i,"").trim();
+ if(cleaned && !/^(Linux|Android|K|wv|arm|x86)/i.test(cleaned) && !/\b(?:Build|wv)\b/i.test(cleaned))return cleaned;
+ return "";
+}
+function androidVersionFromPlatformVersion(v){
+ if(!v)return "";
+ const major=parseInt(String(v).split(".")[0],10);
+ // Android platformVersion Client Hint is not a guaranteed 1:1 Android release label.
+ // Only accept clear modern major values; otherwise leave version undisclosed.
+ if(Number.isFinite(major) && major>=10 && major<=20)return "Android "+major;
+ return "";
+}
+async function getDeviceDetails(){
+ const ua=navigator.userAgent||"";
+ let device="", os="", browser=browserName(ua), browserVersion="";
+ const b=ua.match(/(?:Edg|SamsungBrowser|OPR|Firefox|Chrome|Version)\/([0-9.]+)/);
+ if(b)browserVersion=b[1];
+ const android=/Android/i.test(ua);
+ if(android){device=modelFromUA(ua);os="Android version unavailable";}
+ else if(/iPad/i.test(ua)){device="iPad";os="iPadOS version unavailable";}
+ else if(/iPhone|iPod/i.test(ua)){device="iPhone";os="iOS version unavailable";}
+ else if(/Windows/i.test(ua)){device="Windows PC";os="Windows version unavailable";}
+ else if(/Macintosh|Mac OS X/i.test(ua)){device="Mac";os="macOS version unavailable";}
+ else if(/Linux/i.test(ua)){device="Linux computer";os="Linux version unavailable";}
+ else {device="Device model unavailable";os="Operating system unavailable";}
+ // Prefer high-entropy Client Hints when the browser supports them.
+ if(navigator.userAgentData){
+  try{
+   const hints=await navigator.userAgentData.getHighEntropyValues(["model","platformVersion","fullVersionList"]);
+   const model=(hints.model||"").trim();
+   if(model)device=MODEL_NAMES[model]||model;
+   if(navigator.userAgentData.platform==="Android"){
+    const version=androidVersionFromPlatformVersion(hints.platformVersion);
+    if(version)os=version;
+   } else if(navigator.userAgentData.platform){
+    const platform=navigator.userAgentData.platform;
+    if(platform==="Windows")os="Windows (version not exposed)";
+    else if(platform==="macOS")os="macOS (version not exposed)";
+    else if(platform==="Chrome OS")os="ChromeOS";
+   }
+   if(Array.isArray(hints.fullVersionList)&&hints.fullVersionList.length){
+    const preferred=
+     hints.fullVersionList.find(x=>/Google Chrome/i.test(x.brand)) ||
+     hints.fullVersionList.find(x=>/Microsoft Edge/i.test(x.brand)) ||
+     hints.fullVersionList.find(x=>/Opera/i.test(x.brand)) ||
+     hints.fullVersionList.find(x=>/^Chromium$/i.test(x.brand));
+    if(preferred){
+     browser=/Google Chrome/i.test(preferred.brand)?"Chrome":preferred.brand;
+     browserVersion=preferred.version;
+    }
+   }
+  }catch(_){/* Browser denied high-entropy hints; retain conservative UA result. */}
+ }
+ // Android UA strings commonly expose a compatibility value (often Android 10),
+ // so do not treat that token as the actual OS version.
+ if(android && os.startsWith("Android ") && /Android 10(?:\.|;|\s|\))/i.test(ua) && !navigator.userAgentData?.getHighEntropyValues){
+  os="Android version unavailable";
+ }
+ return {device:device||"Device model unavailable",os,browser:browser+(browserVersion?" "+browserVersion:"")};
+}
+async function showDeviceDetails(){
+ const detected=await getDeviceDetails();
+ el("deviceInfo").textContent=detected.device+" · "+detected.os;
+ el("browserInfo").textContent=detected.browser;
+}
+showDeviceDetails();
+
+// Read only genuinely local/private host addresses through WebRTC.
+// Modern Chrome may intentionally replace them with mDNS .local names.
+let localIpLookupId=0;
+function isPrivateIPv4(ip){
+ const a=ip.split('.').map(Number);
+ if(a.length!==4||a.some(n=>!Number.isInteger(n)||n<0||n>255))return false;
+ return a[0]===10 || a[0]===127 || (a[0]===192&&a[1]===168) ||
+  (a[0]===172&&a[1]>=16&&a[1]<=31) || (a[0]===169&&a[1]===254) ||
+  (a[0]===100&&a[1]>=64&&a[1]<=127);
+}
+function isPrivateIPv6(ip){
+ const v=ip.toLowerCase().split('%')[0];
+ return v==='::1' || /^f[cd][0-9a-f]{0,2}:/i.test(v) || /^fe[89ab][0-9a-f]:/i.test(v);
+}
+function isLocalAddress(ip){
+ if(!ip)return false;
+ if(ip.includes(':'))return isPrivateIPv6(ip);
+ if(/^\d{1,3}(?:\.\d{1,3}){3}$/.test(ip))return isPrivateIPv4(ip);
+ return false;
+}
+async function detectLocalIp(){
+ const lookupId=++localIpLookupId;
+ const out=el("localIp");
+ const checking=language==="fa"?"در حال بررسی…":"Checking…";
+ const unavailable=language==="fa"?"IP داخلی در دسترس نیست":"Local IP unavailable";
+ const masked=language==="fa"?"مرورگر IP داخلی را پنهان کرده (mDNS)":"Hidden by browser (mDNS)";
+ out.textContent=checking;
+ if(!window.RTCPeerConnection){out.textContent=unavailable;return;}
+ let pc,maskedByMdns=false,finished=false;
+ const found=new Set();
+ try{
+  pc=new RTCPeerConnection({iceServers:[]});
+  pc.createDataChannel("netkhor-local-ip");
+  pc.onicecandidate=event=>{
+   if(lookupId!==localIpLookupId||finished||!event.candidate)return;
+   const line=event.candidate.candidate||"";
+   if(!/\btyp host\b/.test(line))return;
+   const match=line.match(/\bcandidate:\S+\s+\d+\s+\S+\s+\d+\s+([^\s]+)\s+\d+\s+typ\s+host\b/i);
+   const address=event.candidate.address||(match&&match[1])||"";
+   if(/\.local\.?$/i.test(address)||/\.local\s/i.test(line))maskedByMdns=true;
+   if(isLocalAddress(address)){
+    found.add(address);
+    out.textContent=[...found].join(" · ");
+    finished=true;
+    try{pc.close();}catch(_){}
+   }
+  };
+  await pc.setLocalDescription(await pc.createOffer());
+  await new Promise(resolve=>setTimeout(resolve,2500));
+  if(lookupId===localIpLookupId&&!found.size)out.textContent=maskedByMdns?masked:unavailable;
+ }catch(_){if(lookupId===localIpLookupId)out.textContent=unavailable;}
+ finally{try{pc?.close();}catch(_){}}
+}
+detectLocalIp();
+
+el("lookupIp").addEventListener("click",async()=>{
+ const btn=el("lookupIp"),status=el("ipStatus");btn.disabled=true;status.textContent=language==="fa"?"در حال دریافت اطلاعات عمومی اتصال…":"Loading public connection details…";
+ try{
+  const r=await fetch("https://ipwho.is/",{cache:"no-store"});const d=await r.json();if(!d.success)throw new Error(d.message||"Lookup failed");
+  el("publicIp").textContent=d.ip||"—";el("ispName").textContent=d.connection?.isp||d.connection?.org||"—";
+  el("ipLocation").textContent=[d.city,d.country].filter(Boolean).join(", ")||"—";
+  el("ipVersion").textContent=(d.ip||"").includes(":")?"IPv6":"IPv4";
+  status.textContent=language==="fa"?"اطلاعات دریافت شد؛ این داده‌ها در سایت ذخیره نمی‌شوند.":"Details loaded; this data is not stored by the site.";
+ }catch(e){status.textContent=language==="fa"?"دریافت اطلاعات ناموفق بود. اتصال را بررسی و دوباره امتحان کن.":"Could not retrieve details. Check your connection and try again."}
+ finally{btn.disabled=false}
+});
+
+
+// Stable scroll motion: animate with transform only. Never hide content or blur it.
+(function(){
+ const selectors=[
+  'header','.hero > div:first-child','.hero .visual',
+  '.tool-section > .section-label','.tool-section > .section-title','.tool-section > .section-desc',
+  '.tool-card','.nettools > .section-label','.nettools > .section-title','.nettools > .section-desc',
+  '.nettool-card','.features > .section-label','.features > .section-title','.features > .section-desc',
+  '.feature','.faq > .section-label','.faq > .section-title','.faq details','footer'
+ ];
+ const nodes=[...new Set(selectors.flatMap(s=>Array.from(document.querySelectorAll(s))))];
+ const dirs=['play-left','play-right','play-up','play-down'];
+ nodes.forEach((node,i)=>{
+   node.classList.add('reveal');
+   node.dataset.motionDirection=dirs[i%dirs.length];
+ });
+ if(!('IntersectionObserver' in window)){
+   nodes.forEach(n=>n.classList.add('motion-ready'));
+   return;
+ }
+ const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+     const node=entry.target;
+     if(entry.isIntersecting){
+       if(node.dataset.motionActive==='1') return;
+       node.dataset.motionActive='1';
+       node.classList.remove(...dirs);
+       void node.offsetWidth;
+       node.classList.add(node.dataset.motionDirection);
+     }else{
+       node.dataset.motionActive='0';
+       node.classList.remove(...dirs);
+     }
+   });
+ },{threshold:0.01,rootMargin:'0px 0px -5% 0px'});
+ nodes.forEach(node=>observer.observe(node));
+})();
+applyLanguage("fa");updateTarget();renderSession();renderCharts();window.addEventListener("resize",renderCharts);
+</script>
+</body>
+</html>
